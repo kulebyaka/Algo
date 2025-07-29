@@ -10,9 +10,6 @@ Return the maximum profit you can achieve from this transaction. If you cannot a
 """
 from typing import List
 
-from py3.benchmarks.auto_discovery.benchmark_metadata import BenchmarkInfo
-
-
 class Solution:
     def maxProfit(self, prices: List[int]) -> int:
         """
@@ -65,26 +62,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-
-# Custom benchmark configuration - will be used instead of auto-inference
-def generate_stock_prices(size: int) -> List[int]:
-    """Generate random stock prices for benchmarking."""
-    import random
-    # Generate a sequence of prices with some trends to make it realistic
-    base = 100
-    prices = []
-    for _ in range(size):
-        # Random walk with some volatility
-        base += random.randint(-5, 5)
-        base = max(base, 1)  # Prevent negative or zero prices
-        prices.append(base)
-    return prices
-
-# Define custom benchmark info
-BENCHMARK_INFO = BenchmarkInfo(
-    input_generator=generate_stock_prices,
-    input_sizes=[10, 100, 1000, 10000, 50000],
-    num_runs=3,
-    name="Stock Trading Profit Optimization"
-)

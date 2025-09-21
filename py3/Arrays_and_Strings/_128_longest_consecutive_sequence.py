@@ -25,19 +25,23 @@ from typing import List
 
 class Solution:
     def longestConsecutive(self, nums: List[int]) -> int:
-        hashset = dict()
-        max_seq = 0
+        # for each num I will check whether num-1 exists
+        # if yes, then I ignore this num
+        # Otherwise if num-1 doesn't exist, then I will go till I can find num+1
+        # so in a way I am only checking each number max once and once in set.
+        # O(n)
 
+        st = set(nums)
+        mx = 0
         for num in nums:
-            cur = hashset.get(num - 1)
-            if cur is None:
-                cur = 0
-            hashset[num] = cur + 1
-            max_seq = max(max_seq, cur + 1)
-            if cur > 0:
-                hashset.pop(num)
+            if num - 1 not in st:
+                tmp = 1
+                while num + 1 in st:
+                    tmp += 1
+                    num += 1
+                mx = max(mx, tmp)
 
-        return max_seq
+        return mx
 
 def main():
     print(Solution().longestConsecutive([100,4,200,1,3,2]))
